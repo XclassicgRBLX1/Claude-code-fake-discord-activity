@@ -70,7 +70,7 @@ let sdk;
 let authed = false;
 
 async function connect() {
-  sdk = new DiscordSDK(CLIENT_ID);
+  if (!sdk) sdk = new DiscordSDK(CLIENT_ID);
   await sdk.ready();
 
   const { code } = await sdk.commands.authorize({
@@ -86,7 +86,11 @@ async function connect() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ code }),
   });
-  if (!res.ok) throw new Error("Token exchange failed (" + res.status + ")");
+  if (!res.ok) {
+    let detail = "";
+    try { detail = JSON.stringify(await res.json()).slice(0, 300); } catch {}
+    throw new Error("Token exchange failed (" + res.status + ") " + detail);
+  }
   const { access_token } = await res.json();
 
   await sdk.commands.authenticate({ access_token });
@@ -114,20 +118,25 @@ async function applyStatus() {
   }
 }
 
-$("apply").addEventListener("click", applyStatus);
+$("apply").addEventListener("click", () => (authed ? applyStatus() : tryConnect()));
 
 render();
 startFromHours();
 
-(async () => {
+async function tryConnect() {
+  $("apply").disabled = true;
+  $("apply").textContent = "Connecting to Discord…";
   try {
     await connect();
     $("apply").disabled = false;
     $("apply").textContent = "Apply status";
     await applyStatus();
   } catch (err) {
-    $("apply").textContent = "Not connected";
+    $("apply").disabled = false;
+    $("apply").textContent = "Not connected - tap to retry";
     $("status").textContent =
       "Open this from inside Discord (voice channel > Activities). " + (err?.message || "");
   }
-})();
+}
+
+tryConnect();
