@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Status Picker</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Current activity</h1>
+
+      <section class="card">
+        <div class="card-top">
+          <span>Playing</span>
+          <span class="dots">•••</span>
+        </div>
+        <div class="card-body">
+          <div class="tile">
+            <img id="icon" src="/icon.png" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="text">
+            <div class="title" id="pv-title">Claude Code</div>
+            <div class="sub" id="pv-sub"></div>
+            <div class="timer" id="pv-timer"></div>
+          </div>
+        </div>
+      </section>
+
+      <label>Model</label>
+      <div class="pills" id="models"></div>
+
+      <label>Thinking</label>
+      <div class="pills" id="efforts"></div>
+
+      <label for="hours">Fake elapsed hours</label>
+      <input id="hours" type="number" min="0" max="9999" step="1" value="274" />
+
+      <button id="apply" disabled>Connecting to Discord…</button>
+      <p id="status"></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
