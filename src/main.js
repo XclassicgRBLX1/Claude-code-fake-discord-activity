@@ -7,7 +7,7 @@ const EFFORTS = ["Low", "Medium", "High", "xHigh", "Max"];
 
 // Must match the Art Asset key you upload in the Developer Portal
 // (Rich Presence > Art Assets).
-const LARGE_IMAGE_KEY = "icon";
+const LARGE_IMAGE_KEY = "10358";
 const APP_TITLE = "Claude Code";
 
 const $ = (id) => document.getElementById(id);
